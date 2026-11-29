@@ -1,14 +1,43 @@
-<!-- AQIDA_CONSTITUTIONAL_SCOPE: gate | CLAIM_BOUNDARY: release packaging of already recorded results; states nothing new | FALSIFICATION_TESTS: lake build, check_axioms.sh, verify_certificates.py -->
+# The graph of triples and sphere orthogonality
 
-# A quadratic lower bound for real orthogonal representations of the graph of triples
+Babar Ahmed Khan · 29 November 2026 · Research preprints
 
-Author: Babar Ahmed Khan. Draft of 26 November 2026, revised 28 November 2026. **Not peer reviewed.**
+These notes address Problems 1 and 3 of Pavel Hrubeš and Siddharth Iyer's *Sparse polynomials and orthogonal representations of combinatorial graphs* ([ECCC TR26-151](https://eccc.weizmann.ac.il/report/2026/151/)).
 
-This folder holds the paper (LaTeX source and PDF), a Lean 4 formalisation of its main result, and
-seven exact certificates for small cases, with a standalone script that re-checks them.
-The [one-page proof](paper/TR26-151_Problem_1_Proof_Note.pdf) gives the real-vector argument.
+| Manuscript | Result | Files |
+|---|---|---|
+| The leading constant for real orthogonal representations of the graph of triples | If triples meeting in one point receive orthogonal rank-$r$ subspaces in dimension $D$, then $26D\ge r(n-1)(n-2)$ for $n\ge 3$. Rank one gives the quadratic lower bound asked for in Problem 1. | [PDF](paper/TR26-151_Problem1_StarKernel.pdf) · [LaTeX](paper/TR26-151_Problem1_StarKernel.tex) |
+| Orthogonalizing a prescribed inner product on the real sphere | For unrestricted real maps the optimal exponent satisfies $c_\delta=\Theta(\delta^2\log_2(1/\delta))$ as $\delta\downarrow0$. A polynomial map to unit vectors gives the upper bound. The lower bound uses Hrubeš and Iyer's sign-cube estimate. | [PDF](paper/TR26-151_Problem3_Sphere.pdf) · [LaTeX](paper/TR26-151_Problem3_Sphere.tex) |
+| A quadratic lower bound for real orthogonal representations of the graph of triples | The original ten-page paper gives a transversal-cube proof, layer-rank refinements and seven exact certificates for $t=10,\ldots,16$. | [PDF](paper/PAPER_TR26_151_PROBLEM1.pdf) · [LaTeX](paper/PAPER_TR26_151_PROBLEM1.tex) · [One-page proof](paper/TR26-151_Problem_1_Proof_Note.pdf) |
 
-## The result in plain words
+## What Lean verifies
+
+**Problem 1.** Lean proves the star-kernel bound for real and complex Hermitian subspaces, the explicit nine-point representation in eight dimensions, the ten-point projective bound $80/7$, and the existence and bounds $1/26\le c_f\le 1/7$ for the normalized complex projective-rank limit. The projective limit proof uses finite permutation averaging. The real vector limit that uses Keevash's design theorem is proved in the manuscript.
+
+**Problem 3.** Lean verifies the unit-norm latitude lift, the nonpositive case, the Gegenbauer root and degree estimates, the degree-two harmonic construction, and the sign-cube embedding. The general finite-dimensional Lean statement assumes the normalized all-degree harmonic feature and its addition identity. The manuscript proves the full exponent estimate using classical spherical harmonics, Jacobi-matrix and entropy estimates, and the authors' cube bound.
+
+The [Lean declaration index](lean/README.md) gives the individual statements and hypotheses. The [sphere verifier](verify_problem3.py) checks finite examples in exact rational arithmetic. The original [certificate verifier](certificates/verify_certificates.py) checks the seven small-$t$ certificates.
+
+## Reproducing the checks
+
+With Python 3.10 or newer, git and elan installed, run from the repository root:
+
+```sh
+python certificates/verify_certificates.py
+python verify_problem3.py
+cd lean
+lake exe cache get
+python check.py
+lake build TheoremL_LayerRanks
+bash check_axioms.sh
+```
+
+[GitHub Actions](https://github.com/aqida-ai/tr26-151-problem1/actions/workflows/lean_verify.yml) runs these checks on a fresh checkout. The manifest pins Mathlib and all its dependencies for Lean 4.30.0-rc2. Only dependency build products are fetched. The runner compiles all 15 release modules and checks 14 declarations against `propext`, `Classical.choice` and `Quot.sound`. It also builds the original independent layer-rank module, checks the original 27 declaration reports and runs a planted negative control. The [release manifest](MANIFEST.md) records the files' SHA-256 hashes. The original build record is in [lean/records](lean/records/).
+
+<details>
+<summary>Original graph-of-triples proof and Lean declarations</summary>
+
+### Original cube bound
 
 Give every 3-element subset of {1, ..., t} a non-zero real vector, and require two vectors to be
 orthogonal whenever their subsets share exactly one element. How large must the dimension d of the
@@ -20,7 +49,7 @@ This is a lower bound of the order (quadratic in t) asked for in Problem 1 of P.
 ECCC TR26-151 (2026). The same bound holds for complex vectors with the Hermitian inner product, and for
 subspaces in place of vectors (projective representations).
 
-## The Lean statement of `corollary_L_real`
+### The Lean statement of `corollary_L_real`
 
 Copied from `lean/TheoremL.lean`, lines 778 to 782 (the proof follows on the next lines of the file):
 
@@ -35,12 +64,12 @@ theorem corollary_L_real {t d : ℕ}
 Here `t / 3` is division of natural numbers (that is, floor(t/3)). The minimum dimension itself is not
 defined in the Lean files; the theorem says that every valid family in dimension d satisfies the bound.
 
-## Main Lean declarations
+### Original Lean declarations
 
 All in namespace `TheoremL`. Files: `lean/TheoremL.lean` (1065 lines) and
 `lean/TheoremL_LayerRanks.lean` (1354 lines, whose first 1065 lines are `TheoremL.lean` byte for byte).
 The statements in this table are machine-checked in Lean 4 (Lean 4.30.0-rc2, Mathlib tag v4.30.0-rc2),
-subject to the conditions in "Verification status" below.
+using only the standard axioms listed above.
 
 | declaration | file | statement, in words |
 |---|---|---|
@@ -65,87 +94,8 @@ subject to the conditions in "Verification status" below.
 Together, `corollary_L_real` and `upper_bound_triples` give floor(t/3)^2 / 5 <= d <= t^2 for the least
 dimension d of a real representation.
 
-## How to verify
+</details>
 
-1. **Hashes.** `cd lean && sha256sum TheoremL.lean TheoremL_LayerRanks.lean` must print
-   `3019bee14ed972d72cf0759bc36aca2c096a9d742649efff15afcbf06b3cef92` and
-   `a1b16696a0fbef1aec580a126b5a9bd3ca6c0066129296af9e26c32c21adeefd` (recorded in `lean/SHA256SUMS.txt`).
-2. **Lean.** Build and run the axiom check with the runbook below. `lean/check_axioms.sh` compiles both
-   files, requires exit code 0 and that every `#print axioms` line lists only `propext`,
-   `Classical.choice`, `Quot.sound` (no `sorryAx`), and requires the negative control
-   `lean/NegativeControl.lean` (a planted `sorry`) to be reported as depending on `sorryAx`.
-3. **Certificates.** `python certificates/verify_certificates.py` (Python 3, standard library only).
-   It re-derives every cut of the seven certificates from the definitions and checks, in exact rational
-   arithmetic, that the positive multipliers combine the cuts into `d - beta >= 0`. Its output on the
-   authoring machine is `certificates/verify_output.txt`: all seven certificates pass, with
-   integer bounds 11, 14, 16, 17, 19, 21, 23 for t = 10, ..., 16 (beta = 10.1337..., 13.6347...,
-   15.3793..., 16.7398..., 18.4288..., 20.3160..., 22.2756...). The script does not check that the
-   blocks are positive semidefinite for every representation; that is the argument of the paper,
-   section "Linear bounds for small t". These certificates are checked by this script, not by Lean.
-4. **Continuous integration.** `.github/workflows/lean_verify.yml` runs steps 2 and 3 on GitHub. Its first
-   run (27 November 2026, run 1, commit `7592328`) succeeded in every step; the record is
-   `lean/records/ci_run_1.md`.
+## Credits and licensing
 
-## Clean-machine runbook
-
-The workflow runs these commands on a fresh GitHub runner (first run 27 November 2026, all steps
-succeeded; `lean/records/ci_run_1.md`). They have not been run by hand on a second personal machine.
-Prerequisite: elan (the Lean toolchain manager) and git.
-
-```bash
-git clone https://github.com/aqida-ai/tr26-151-problem1.git tr26_151
-cd tr26_151/lean
-lake exe cache get
-lake build
-bash check_axioms.sh
-```
-
-## Verification status
-
-- Lean: Lean 4 version 4.30.0-rc2, Mathlib tag v4.30.0-rc2. `TheoremL.lean` and
-  `TheoremL_LayerRanks.lean` both compile with exit code 0 and no `sorry`; `#print axioms` gives
-  `[propext, Classical.choice, Quot.sound]` for every main theorem; `NegativeControl.lean` (a planted
-  `sorry`) is reported as depending on `sorryAx`. These checks were first run against an existing local
-  Mathlib build, and then on a fresh GitHub Actions runner (27 November 2026, run 1, commit `7592328`):
-  `lake exe cache get`, `lake build`, `check_axioms.sh` and the certificate verifier all succeeded. The
-  Mathlib binaries of that run were downloaded from the Mathlib cache, not rebuilt from source.
-- The proofs were read by isolated AI referees; the Lean statements were audited against the definitions
-  of TR26-151 by isolated AI readers; no human mathematician has checked the work.
-
-**AI-assistance disclosure.** The mathematics, computations and text were produced with an AI system
-(Claude) under the direction of the author. The 28 November revision used additional AI assistance.
-
-## What is not formalised
-
-From the section "Formal verification" of the paper (`paper/PAPER_TR26_151_PROBLEM1_lean.tex`):
-
-- The formal proof follows the paper's proof in the frame form and over ℝ; the complex statements are
-  derived inside Lean from the real ones (a complex subspace of dimension r is a real subspace of
-  dimension 2r), not by repeating the proof over ℂ.
-- Not formalised: the definitions of ξ_f and χ_q and the inequality ξ_f ≤ χ_q quoted from the
-  reference [MR] of the paper; the passage from complex projectors with P_A P_B = 0 to orthogonal ranges
-  (formalised over ℝ only); the remark "More coordinates" (the case [n]^k, k ≥ 3); the statements of the
-  section "The complex bilinear representation"; and all of the section "Linear bounds for small t"
-  (its certificates are checked by exact-arithmetic scripts, see `certificates/`, not by Lean).
-- No proof checker other than the Lean kernel was used.
-- The minimum dimension d(t) is not defined in Lean (see above).
-
-The Lean files are in `lean/`. The build record and compiler outputs are in `lean/records/`.
-`MANIFEST_before_records.md` preserves the original release checksums.
-
-## Contents
-
-| path | what |
-|---|---|
-| `paper/` | Full manuscript, its four LaTeX input files, and a one-page proof note |
-| `lean/` | `lean-toolchain`, `lakefile.toml` (two libraries, `TheoremL` and `TheoremL_LayerRanks`; Mathlib `v4.30.0-rc2`), `lake-manifest.json` (commit pins of Mathlib and its dependencies, the ones the files were compiled against), the two Lean files, `NegativeControl.lean` (not built by default), `check_axioms.sh`, `SHA256SUMS.txt`, `records/` (local build record, recorded compiler outputs, record of the first CI run) |
-| `certificates/` | `three_point_cert_t10_proj.json` ... `three_point_cert_t16_proj.json`, `verify_certificates.py`, `verify_output.txt` |
-| `.github/workflows/lean_verify.yml` | CI workflow (first run 27 November 2026: success) |
-| `MANIFEST.md` | size and SHA-256 of every file |
-
-## Licences and citation
-
-- Code (Lean files, scripts, workflow): MIT, see `LICENSE`.
-- Paper text and PDF: CC BY 4.0, see `LICENSE-PAPER.md`.
-- Citation metadata: `CITATION.cff`. The DOI is a TODO placeholder; a Zenodo DOI will be created by the
-  owner later.
+The author developed the original manuscript with Claude and used additional AI assistance for the revisions and the two follow-up notes. The code is under the [MIT License](LICENSE). The paper texts and PDFs are under [CC BY 4.0](LICENSE-PAPER.md). The [citation metadata](CITATION.cff) describes the original Problem 1 paper.

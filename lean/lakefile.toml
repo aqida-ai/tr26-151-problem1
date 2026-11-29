@@ -1,15 +1,6 @@
-# AQIDA_CONSTITUTIONAL_SCOPE: gate | CLAIM_BOUNDARY: release packaging of already recorded results; states nothing new | FALSIFICATION_TESTS: lake build, check_axioms.sh, verify_certificates.py
-#
-# Build kit for a clean machine. NOT executed on the authoring machine: there, the two files were
-# compiled with `lake env lean` against an existing local Mathlib build (see ../README.md).
-# Two independent modules are built; they do not import each other. TheoremL_LayerRanks.lean begins
-# with the full text of TheoremL.lean, so the two must never be imported together.
-# NegativeControl.lean (a planted `sorry`) is NOT part of any library; check_axioms.sh compiles it
-# separately with `lake env lean` and expects `sorryAx`.
-
 name = "theorem_l"
-version = "0.1.0"
-defaultTargets = ["TheoremL", "TheoremL_LayerRanks"]
+version = "0.2.0"
+defaultTargets = ["Formalization", "TheoremL_LayerRanks"]
 
 [[require]]
 name = "mathlib"
@@ -19,5 +10,49 @@ rev = "v4.30.0-rc2"
 [[lean_lib]]
 name = "TheoremL"
 
+# This legacy module redeclares TheoremL's namespace. Build it as a
+# separate target so neither proof file imports the other.
 [[lean_lib]]
 name = "TheoremL_LayerRanks"
+
+[[lean_lib]]
+name = "StarIncidence"
+
+[[lean_lib]]
+name = "StarOverlap"
+
+[[lean_lib]]
+name = "Theorem1_StarKernel"
+
+[[lean_lib]]
+name = "NinePoint"
+
+[[lean_lib]]
+name = "ProjectiveAverage"
+
+[[lean_lib]]
+name = "BlockPacking"
+
+[[lean_lib]]
+name = "ProjectiveLimit"
+
+[[lean_lib]]
+name = "ComplexCost"
+
+[[lean_lib]]
+name = "Sphere"
+
+[[lean_lib]]
+name = "SphereVieta"
+
+[[lean_lib]]
+name = "SphereQuadratic"
+
+[[lean_lib]]
+name = "SphereRoots"
+
+[[lean_lib]]
+name = "SphereSlice"
+
+[[lean_lib]]
+name = "Formalization"

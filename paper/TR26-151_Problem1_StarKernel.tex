@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{d_{\R}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\hypersetup{pdftitle={The leading constant for real orthogonal representations of the graph of triples},pdfauthor={Babar Ahmed Khan}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The leading constant for real orthogonal\\[2pt]
+representations of the graph of triples}\\[9pt]
+{\large Babar Ahmed Khan}\\[3pt]
+AI-assisted working note \(\,\cdot\,\) 29 November 2026
+\end{center}
+
+Let \(G_n=J(n,3,1)\). Its vertices are the triples of \([n]\), and two triples are adjacent if their intersection has size one. Let \(\dd(n)\) be the minimum dimension of a real space containing a nonzero vector for each triple, with orthogonality on edges. In the notation of Hrube\v{s} and Iyer~\cite{HI}, this is \(\dim_{\R}(\overline{G_n})\).
+
+\begin{theorem}\label{lower}
+Suppose rank-\(r\) subspaces in \(\F^D\), \(\F=\R\) or \(\C\) with its usual positive inner product, are assigned to all triples with orthogonal ranges on edges. For \(n\ge3\) and \(r\ge1\),
+\[
+                      \frac{D}{r}\ \ge\ \frac{(n-1)(n-2)}{26}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{limit}
+The real dimension has a leading constant. More precisely,
+\[
+ \lim_{n\to\infty}\frac{\dd(n)}{(n-1)(n-2)}
+  =\inf_{s\ge3}\frac{\dd(s)}{(s-1)(s-2)}
+  =c_{\R},\qquad \frac1{26}\le c_{\R}\le\frac17 .
+\]
+An eight-dimensional representation on nine points gives the upper estimate. Comparing with the asymptotic chromatic number gives
+\[
+ \lim_{n\to\infty}\dd(n)/\chi(G_n)=6c_{\R}\le 6/7 .
+\]
+\end{theorem}
+
+\section*{The incidence calculation}
+Write \(P=\binom{[n]}3\). Choose an isometry \(U_p:\F^r\to\F^D\) onto each assigned subspace and consider the linear map
+\[
+ T:(\F^r)^P\longrightarrow(\F^D)^n,\qquad
+ (Tv)_a=\sum_{p\ni a}U_pv_p .
+\]
+Fix \(v\in N=\ker T\). Write \(w_p=U_pv_p\), and for a pair \(e\) put \(S_e=\sum_{p\supset e}w_p\).
+At \(p=\{a,b,c\}\), apply \(U_p^*\) to \((Tv)_a=0\). Only triples on \(ab\) or \(ac\) can contribute. Subtract the duplicate \(p\) to obtain \(U_p^*(S_{ab}+S_{ac})=v_p\). The analogous equations at \(b\) and \(c\) give
+\begin{equation}\label{half}
+ U_p^*S_e=\tfrac12 v_p\quad(e\subset p,\ |e|=2),\qquad
+ \norm{S_e}^2=\tfrac12\sum_{q\supset e}\norm{v_q}^2.
+\end{equation}
+For the norm identity, expand one copy of \(S_e\) and apply the first identity at each \(q\supset e\).
+
+\newpage
+\section*{Controlling the overlaps}
+Fix a triple \(p\), write \(h=\norm{v_p}^2\) and label its three pairs \(e_1,e_2,e_3\).
+For \(x\notin p\), let \(u_{ix}=w_{e_i\cup\{x\}}\) and let
+\(M=\sum_{i,x}\norm{u_{ix}}^2\). These are distinct coordinates of \(v\), so \(M\le\norm v^2-h\).
+Put \(S_i=S_{e_i}\).
+
+For \(i\ne j\), subtract \(w_p\) from each pair sum. By~\eqref{half},
+\[
+ \ip{S_i}{S_j}
+ =\ip{S_i-w_p}{S_j-w_p}
+ =\sum_{x\notin p}\ip{u_{ix}}{u_{jx}} .
+\]
+In the first equality the two inner products with \(w_p\) each equal \(h/2\). In the second, terms with different outside points vanish because their triples share exactly one element. The terms with the same outside point can survive. For each \(x\),
+\[
+ 2\sum_{i<j}\operatorname{Re}\ip{u_{ix}}{u_{jx}}
+ \le 2\sum_i\norm{u_{ix}}^2
+\]
+by summing \(\norm{u_{ix}-u_{jx}}^2\ge0\) over the three pairs of indices. With \(S=S_1+S_2+S_3\), equation~\eqref{half} gives \(U_p^*S=3v_p/2\). The adjoint of an isometry is a contraction, hence
+\[
+ \tfrac94 h\ \le\ \norm{S}^2
+ \ \le\ \tfrac32 h+\tfrac12 M+2M .
+\]
+Consequently \(3h\le10M\), and \(13\norm{v_p}^2\le10\norm v^2\) for every \(p\) and \(v\in N\).
+
+For completeness, let \(E_p:N\to\F^r\) evaluate the \(p\)-coordinate. The last inequality says \(\norm{E_p}^2\le10/13\). Since \(\sum_p E_p^*E_p=I_N\),
+\[
+ \dim N=\sum_p\operatorname{tr}(E_pE_p^*)\le \tfrac{10}{13}r|P|.
+\]
+Thus \(nD\ge \operatorname{rank}T\ge (3/13)r\bin n3\). This proves Theorem~\ref{lower}.
+
+\paragraph{Other set sizes.} On \(k\)-subsets require orthogonality at intersection size \(k-2\). Fix a common set of size \(k-3\) and vary the remaining triple. Theorem~\ref{lower} gives \(D/r\ge(n-k+2)(n-k+1)/26\) for all \(n\ge k\ge3\).
+
+\paragraph{Comparison.} The transversal-cube proof~\cite{Khan} gives \(\lfloor n/3\rfloor^2/5\), with leading coefficient \(1/45\). Using all triples raises that lower coefficient by the factor \(45/26\). For \(n=1000\) the ceiling rises from \(22{,}178\) to \(38{,}347\) for vectors.
+
+\paragraph{An exact upper construction at ten points.}
+Take ten orthogonal copies of \(\R^8\), one for each choice of an omitted point \(i\). On the nine remaining points use the vectors \(z_A\) given on the next page. For each triple \(A\), take its line in each of the seven copies with \(i\notin A\), and form the direct sum of these lines. This gives a rank-seven subspace of \(\R^{80}\). Adjacent triples are orthogonal in each summand they share. The projective cost is therefore at most \(80/7\), improving the rank-two construction of cost \(25/2\) in~\cite{Khan}. The exact real vector dimension at ten points remains undetermined here.
+
+\newpage
+\section*{Repeating a finite representation}
+A resolvable \(3\)-\((v,s,1)\) design partitions the triples of \([v]\) among blocks of size \(s\). The blocks themselves split into parallel classes, each a partition of \([v]\). Fix a point and count the triples through it. Each class accounts for \(\bin{s-1}2\) such triples, so there are
+\[
+                       R=\frac{(v-1)(v-2)}{(s-1)(s-2)}
+\]
+classes. Give each class its own \(\dd(s)\)-dimensional summand. Reuse the same representation on each of its disjoint blocks. Put the vector of a triple in its unique class summand. Triples in different classes are orthogonal. Two triples in one class that share a point belong to the same block, where the prescribed orthogonality holds. Thus \(\dd(v)\le R\dd(s)\).
+
+For fixed \(s\ge3\), Keevash's Theorem~1.1~\cite{Keevash} gives these designs for every sufficiently large \(v\) satisfying \(s\mid v\) and \(\bin{s-i}{3-i}\mid\bin{v-i}{3-i}\) for \(i=0,1,2\). In particular \(v\equiv s\pmod{s(s-1)(s-2)}\) suffices. Indeed the falling factorial \((v-i)_{3-i}\) is congruent to \((s-i)_{3-i}\) modulo \(s(s-1)(s-2)\), which is a multiple of \((s-i)_{3-i}\). Dividing the two falling factorials by \((3-i)!\) gives the stated divisibility. Here \((x)_j=x(x-1)\cdots(x-j+1)\).
+
+For large \(n\) choose such a \(v\ge n\) with \(v-n<s(s-1)(s-2)\). Restrict the representation to \([n]\) and take the upper limit. It is at most \(\dd(s)/((s-1)(s-2))\) for every \(s\). Every term of the sequence is at least the infimum of these ratios, proving the equality in Theorem~\ref{limit}.
+
+On nine points the vector \(z_A=\mathbf1_A-\frac13\mathbf1\) lies in \(\mathbf1^\perp\subset\R^9\), has squared norm \(2\), and satisfies \(\ip{z_A}{z_B}=|A\cap B|-1\). Substituting \(s=9\) yields \(c_{\R}\le8/(8\cdot7)=1/7\) and \(\dd(n)\le n^2/7+O(n)\). Theorem~\ref{lower} supplies the other endpoint. The coloring comparison uses \(\chi(G_n)\sim(n-1)(n-2)/6\)~\cite{RS}. The same design argument applies to Hermitian vector dimension and, by taking an infimum over rank, to projective cost.
+
+For projective rank \(\xi_f\) there is also a finite bound for every \(n\ge s\ge3\):
+\[
+ \xi_f(G_n)\le\frac{\bin n3}{\lfloor n/s\rfloor\bin s3}\,\xi_f(G_s).
+\]
+For each permutation of \([n]\), split its first \(s\lfloor n/s\rfloor\) entries into blocks of size \(s\) and reuse one local representation in that summand. A fixed triple is covered in the fraction \(\lfloor n/s\rfloor\bin s3/\bin n3\) of the summands. Give it its local range in each such summand. Dividing the total dimension by the resulting rank gives the bound.
+
+\smallskip
+{\small\textit{Formal verification.} The accompanying Lean~4 sources verify Theorem~\ref{lower} for real and Hermitian projective representations, the nine-point witness, the permutation averaging argument, and the two-sided projective limit. The proof of the real vector limit in Theorem~\ref{limit} uses Keevash's design theorem. The exact leading constants remain open.}
+
+\vspace{-3pt}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{-2pt}
+\bibitem{HI} P.~Hrube\v{s} and S.~Iyer, \href{https://eccc.weizmann.ac.il/report/2026/151/}{\emph{Sparse polynomials and orthogonal representations of combinatorial graphs}}, ECCC TR26-151 (2026), Problem~1.
+\bibitem{Khan} B.~A.~Khan, \href{https://github.com/aqida-ai/tr26-151-problem1}{\emph{A quadratic lower bound for real orthogonal representations of the graph of triples}}, manuscript and Lean sources (2026).
+\bibitem{Keevash} P.~Keevash, \emph{The existence of designs II}, \href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900} (2018), Theorem~1.1.
+\bibitem{RS} A.~M.~Raigorodskii and P.~S.~Sinelnikov-Murylev, \href{https://doi.org/10.4213/rm10233e}{\emph{Johnson graphs, their random subgraphs, and some of their extremal characteristics}}, Russian Math.\ Surveys 80 (2025), 471--530, \S3.
+\end{thebibliography}
+\end{document}

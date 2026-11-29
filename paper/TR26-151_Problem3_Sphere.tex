@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Orthogonalizing a prescribed inner product on the real sphere},pdfauthor={Babar Ahmed Khan}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\delta}
+\newcommand{\rhoD}{\rho_{\dd}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Orthogonalizing a prescribed inner product\\[3pt]on the real sphere\par}
+\vspace{8pt}
+{\large Babar Ahmed Khan\par}
+\vspace{2pt}
+29 November 2026
+\end{center}
+
+\begin{abstract}
+How many dimensions are needed to map the real unit sphere to nonzero real vectors so that an inner product of $\dd$ becomes zero? We construct polynomial maps to unit vectors by lifting the sphere to a latitude and applying a single real spherical-harmonic feature map. Together with the sign-cube estimate of Hrube\v{s} and Iyer this determines the order of the optimal dimension exponent near zero. It is $\Theta(\dd^2\log(1/\dd))$ as $\dd\downarrow0$, answering Problem~3 of ECCC TR26-151.
+\end{abstract}
+
+\section{The question and the exponent}
+Let $m(n,\dd)$ be the least $m$ for which there exists a map
+$\Psi:\Sph^{n-1}\to\R^m\setminus\{0\}$ satisfying
+\[
+ \ip{x}{y}=\dd\quad\Longrightarrow\quad\ip{\Psi(x)}{\Psi(y)}=0
+ \qquad(x,y\in\Sph^{n-1}).
+\]
+Here $\Sph^{n-1}$ is the unit sphere in $\R^n$. Corollary~3(i) of Hrube\v{s} and Iyer~\cite{HI} concerns arbitrary maps for each fixed $0<\dd<1$. Their Problem~3 (p.~14) defines $c_\dd$ for $\dd\in[0,1)$ by
+\[
+ c_\dd=\inf\{c:m(n,\dd)=O_\dd(2^{cn})\},
+\]
+and asks whether $\lim_{\dd\downarrow0}c_\dd=0$. No regularity hypothesis is imposed.
+
+Write $h(u)=-u\log_2u-(1-u)\log_2(1-u)$ for binary entropy and set
+\[
+ F(u)=(1+u)\log_2(1+u)-u\log_2u,\qquad
+ \rhoD=\tfrac12\big((1-\dd^2)^{-1/2}-1\big).
+\]
+\begin{theorem}\label{thm}
+For $0<\dd<1$ the unrestricted exponent satisfies
+\begin{equation}\label{rates}
+ \frac{h((1-\dd)/2)+h((1-\sqrt{1-\dd^2})/2)-1}{2}
+ \ \le\ c_\dd\ \le\ F(\rhoD).
+\end{equation}
+The upper bound is attained at the level of the infimum by polynomial maps to unit vectors. In particular, $c_\dd=\Theta(\dd^2\log_2(1/\dd))$ as $\dd\downarrow0$.
+\end{theorem}
+
+\noindent\textit{Nonpositive inner products.}
+For $-1\le\dd\le0$ put $t=|\dd|/(1+|\dd|)$. The degree-one map
+$x\mapsto(\sqrt{1-t}\,x,\sqrt t)$ has unit norm in $\R^{n+1}$ and sends inner product $\dd$ to $(1-t)\dd+t=0$ (as noted in~\cite{HI}, normalized here to unit vectors). For $\dd=0$ the identity already has dimension $n$.
+
+\newpage
+\section{A polynomial construction and the qualitative limit}
+Let $b=n+1\ge3$. Write $P_{d,b}$ for the degree-$d$ Gegenbauer polynomial with parameter $\lambda=(b-2)/2$, normalized by $P_{d,b}(1)=1$. Equip $\Sph^{b-1}$ with probability surface measure. An orthonormal basis of the real spherical harmonics of degree $d$, evaluated at $z$ and divided by the square root of its cardinality, defines a map $Y_{d,b}$ with
+\begin{align}
+ \ip{Y_{d,b}(z)}{Y_{d,b}(w)}&=P_{d,b}(\ip zw),\label{add}\\
+ N_{d,b}=\dim\mathcal H_d(\R^b)&=\binom{b+d-1}{d}-\binom{b+d-3}{d-2}.
+ \label{dim}
+\end{align}
+The second binomial is zero for $d<2$. Equation~\eqref{add} is the addition formula~\cite[eq.~(6)]{BNOV}. In particular the images are unit vectors.
+
+\begin{lemma}\label{lift}
+If a zero $s$ of $P_{d,b}$ lies in $[\dd,1)$, then $m(n,\dd)\le N_{d,b}$, by a real polynomial map of degree at most $d$.
+\end{lemma}
+\begin{proof}
+Take $t=(s-\dd)/(1-\dd)$ and $z(x)=(\sqrt{1-t}\,x,\sqrt t)$. This sends the entire sphere to $\Sph^{b-1}$. For every pair with $\ip xy=\dd$,
+\[
+ \ip{z(x)}{z(y)}=(1-t)\dd+t=s.
+\]
+Thus $Y_{d,b}\circ z$ is the required map by~\eqref{add}. Each harmonic coordinate is the restriction of a real homogeneous polynomial, and $z$ is affine in $x$.
+\end{proof}
+
+\noindent\textit{An elementary proof that $c_\dd\to0$.}
+For $d\ge2$ the monic multiple of $P_{d,b}$ has vanishing coefficient of $X^{d-1}$ and coefficient
+\[
+ -\frac{d(d-1)}{2(b+2d-4)}
+\]
+at $X^{d-2}$, by the first two terms of the Gegenbauer expansion~\cite[\S18.5]{DLMF}. Its $d$ zeros are real, lie in $(-1,1)$, and occur in opposite pairs, with an additional zero for odd $d$. If $s$ denotes the largest zero, Vi\`ete's identities give
+\begin{equation}\label{mean}
+ s^2\ \ge\ \frac1d\sum_{P_{d,b}(u)=0}u^2
+       =\frac{d-1}{b+2d-4}.
+\end{equation}
+For $0<\dd<1/\sqrt2$ take $d=2+\lceil b\dd^2/(1-2\dd^2)\rceil$. Then the right side of~\eqref{mean} exceeds $\dd^2$. Lemma~\ref{lift} and~\eqref{dim} give $m(n,\dd)\le\binom{b+d-1}{d}$. Whenever $d/b\to u>0$, Stirling's formula gives
+\[
+ \frac1n\log_2\binom{b+d-1}{d}\longrightarrow F(u).
+\]
+Consequently $c_\dd\le F(\dd^2/(1-2\dd^2))\to0$. This already answers Problem~3.
+
+\newpage
+\section{The upper rate}
+To improve the coefficient in the upper estimate, let $a_j$ denote the positive square root of
+\begin{equation}\label{jac}
+ a_j^2=\frac{j(j+b-3)}{(2j+b-4)(2j+b-2)}\qquad(1\le j<d).
+\end{equation}
+The monic recurrence~\cite[\S18.9]{DLMF} identifies the largest zero $s_{d,b}$ with the largest eigenvalue of the real symmetric $d$-by-$d$ tridiagonal matrix with zero diagonal and off-diagonal entries $a_1,\ldots,a_{d-1}$. Indeed, its leading principal characteristic polynomials satisfy the same recurrence and have initial values $1,X$.
+
+\begin{lemma}\label{edge}
+If $b\to\infty$ and $d/b\to u>0$, then
+\[
+ s_{d,b}\longrightarrow q(u):=\frac{2\sqrt{u(1+u)}}{1+2u}.
+\]
+\end{lemma}
+\begin{proof}
+Let $k=\lfloor\sqrt b\rfloor$. For sufficiently large $b$, $2\le k\le d$. Test the Rayleigh quotient on the vector equal to $1/\sqrt k$ in the last $k$ positions and zero elsewhere. It gives
+\[
+ s_{d,b}\ge \frac2k\sum_{j=d-k+1}^{d-1}a_j\longrightarrow q(u),
+\]
+since $j/b\to u$ uniformly on that range. For the reverse inequality, write
+\[
+ 4a_j^2=1-\frac{(b-2)(b-4)}{(2j+b-4)(2j+b-2)} .
+\]
+For $b\ge4$ the coefficients $a_j$ are nondecreasing. The maximum row sum bound gives $s_{d,b}\le2a_{d-1}\to q(u)$.
+\end{proof}
+
+The function $q$ is increasing and $q(\rhoD)=\dd$. For every $u>\rhoD$, take $d=\lceil ub\rceil$. The lemma supplies a zero above $\dd$ for all sufficiently large $n$. Apply Lemma~\ref{lift} and take logarithms in~\eqref{dim} to obtain $c_\dd\le F(u)$. A smaller exceptional sphere embeds in any larger one by appending zero coordinates, so the same class of polynomial maps covers the finitely many exceptions. Letting $u\downarrow\rhoD$ proves the upper half of~\eqref{rates}.
+
+\paragraph{Positive mixtures.}
+A nonzero nonnegative linear combination of the normalized zonal kernels of degrees $0,\ldots,d$ cannot vanish at $\dd$ while every participating polynomial is positive there. For $d/b\to u<\rhoD$ all these degrees have largest zero below $\dd$ eventually: their Jacobi matrices are principal submatrices of the degree-$d$ matrix. Thus positive mixtures cannot lower this asymptotic degree threshold. A related threshold appears in the analysis of simplex avoidance in~\cite[\S4]{CS}. This argument concerns zonal kernels; the lower bound in the next section applies to every real map.
+
+\newpage
+\section{A lower rate for arbitrary maps}
+Put $D=n-1$ and choose the largest integer $\ell\le D\dd$ congruent to $D$ modulo four. For sufficiently large $D$ the even integer $k=(D-\ell)/2$ lies in $[2,D/2]$. Embed the sign cube $\{-1,1\}^D$ into the sphere by $x\mapsto(\alpha x,\beta)$, where
+\[
+ \alpha^2=\frac{1-\dd}{D-\ell},\qquad
+ \beta^2=\frac{D\dd-\ell}{D-\ell}.
+\]
+Then $D\alpha^2+\beta^2=1$ and $\ell\alpha^2+\beta^2=\dd$. Every pair at Hamming distance $k$ therefore has image inner product $\dd$; its images under any admissible sphere map must be orthogonal.
+
+Theorems~1 and 2 of~\cite{HI} give the following slice bound on the corresponding real orthogonal dimension:
+\[
+ m(n,\dd)\ \ge\ \frac1{2k}\,2^{\frac D2[h(k/D)
+       +h(1/2-\sqrt{(k/D)(1-k/D)})-1]} .
+\]
+The parity choice ensures the hypothesis in Theorem~1. Since $k/D\to(1-\dd)/2$, taking base-two logarithms, dividing by $n$, and passing to the limit proves the lower half of~\eqref{rates}.
+
+Finally $h((1-\dd)/2)=1+O(\dd^2)$, and both
+$(1-\sqrt{1-\dd^2})/2$ and $\rhoD$ equal $\dd^2/4+O(\dd^4)$.
+Using $h(v)=v\log_2(1/v)+O(v)$ and $F(v)=v\log_2(1/v)+O(v)$ as $v\downarrow0$, we obtain
+\[
+ \frac14\ \le\
+ \liminf_{\dd\downarrow0}\frac{c_\dd}{\dd^2\log_2(1/\dd)}
+ \ \le\
+ \limsup_{\dd\downarrow0}\frac{c_\dd}{\dd^2\log_2(1/\dd)}
+ \ \le\ \frac12 .
+\]
+This proves Theorem~\ref{thm}. The existence and value of a limiting coefficient remain open here.
+
+\smallskip
+\noindent\textit{Acknowledgment.} The author used ChatGPT for assistance in developing and checking the arguments.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{BNOV} C.~Bachoc, G.~Nebe, F.~M.~de Oliveira Filho, and F.~Vallentin,
+\href{https://www.math.u-bordeaux.fr/~cbachocb/articles/chim.pdf}{Lower bounds for measurable chromatic numbers}, Geom. Funct. Anal. \textbf{19} (2009), 645--661.
+\bibitem{CS} D.~Castro-Silva, F.~M.~de Oliveira Filho, L.~Slot, and F.~Vallentin,
+\href{https://arxiv.org/abs/2106.09360}{A recursive Lov\'asz theta number for simplex-avoiding sets}, arXiv:2106.09360.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/18}{Digital Library of Mathematical Functions}, Chapter~18, Orthogonal polynomials.
+\bibitem{HI} P.~Hrube\v{s} and S.~Iyer,
+\href{https://eccc.weizmann.ac.il/report/2026/151/}{Sparse polynomials and orthogonal representations of combinatorial graphs}, ECCC TR26-151 (2026).
+\end{thebibliography}
+\end{document}
