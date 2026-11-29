@@ -41,7 +41,7 @@
 \newcommand{\Hn}{H_n}
 
 \title{A quadratic lower bound for real orthogonal representations\\ of the graph of triples\thanks{Draft of
-26 November 2026. Produced with an AI system (see the statement before the references). Not peer reviewed.
+26 November 2026, revised 28 November 2026. Produced with an AI system (see the statement before the references). Not peer reviewed.
 Verification status: Section~\ref{sec:lean}.}}
 \author{Babar Ahmed Khan}
 \date{}
@@ -53,8 +53,8 @@ Verification status: Section~\ref{sec:lean}.}}
 Let $\Gt$ be the graph whose vertices are the $3$-subsets of $[t]$, two of them being adjacent when they share
 exactly one element (the generalised Johnson graph $J(t,3,1)$). An orthogonal representation assigns a non-zero
 vector to each vertex so that adjacent vertices get orthogonal vectors. Hrube\v{s} and Iyer asked for a proof
-that over the real numbers the least dimension $d_\R(t)$ is of order $t^2$; over $\C$ with the bilinear form
-dimension $t+1$ suffices, and the Lov\'asz number of the graph, the classical lower bound, is about $3t/4$.
+that over the real numbers the least dimension $d_\R(t)$ is of order $t^2$. Over $\C$ with the bilinear form
+dimension $t+1$ suffices. The classical Lov\'asz lower bound $\vartheta(\overline{G_t})$ is $3t/4+O(1)$.
 We prove
 \[ d_\R(t)\;\ge\;\tfrac15\,\floor{t/3}^2 , \]
 so that $d_\R(t)=\Theta(t^2)$. The proof is one page of linear algebra: it counts linear relations inside the
@@ -80,9 +80,11 @@ $\dim_\R(\overline{J(n,3,1)})\ge\Omega(n^2)$'' (their $n$ is our $t$). They reco
 $\Omega(t)\le\dim_\R\le O(t^2)$, the bound $t+1$ for the bilinear form over $\C$ (realised by the vectors
 $(1_A,i)$, for which $(1_A,1_B)-1=|A\cap B|-1$), and a bound $\Omega(t^2)$ over fields of characteristic two.
 Their method for real representations of Cayley graphs is a linear programme whose value is the Lov\'asz
-number~\cite{Lo} \cite[Lemma~22 and~(8)]{HI}. For $\Gt$ the Lov\'asz bound is
-$1+3\binom{t-3}2/(2t-11)\approx 3t/4$ for $t\ge14$ (our computation). The upper bound $O(t^2)$ is elementary: give each triple the basis vector indexed by one
-of its pairs.
+number~\cite{Lo} \cite[Lemma~22 and~(8)]{HI}. In our convention the lower bound on the dimension is
+$\vartheta(\overline{G_t})=1+3\binom{t-3}2/(2t-11)$ for $t\ge14$.
+Linz's singleton-intersection formula gives this expression for sufficiently large $t$ and yields
+$\vartheta(\overline{G_t})=3t/4+O(1)$ and $\vartheta(G_t)=2t^2/9+O(t)$~\cite[Theorem~1.5]{Linz}.
+For the elementary upper bound, assign each triple the basis vector indexed by one of its pairs.
 
 \subsection{Results}
 The \emph{cube graph} $\Hn$ has vertex set $[n]^3$; two points are adjacent when they agree in exactly one
@@ -114,8 +116,8 @@ chromatic number $\chi_q$ satisfy
 $\chi_q(J(t,3,1))\ge\xi_f(J(t,3,1))\ge\floor{t/3}^2/5$.
 \end{corollary}
 
-So the real, the Hermitian and the projective dimension of this graph are all of order $t^2$, while its
-Lov\'asz number and its complex bilinear dimension are of order $t$.
+The real, Hermitian and projective dimensions of $G_t$ are of order $t^2$.
+The dimension lower bound $\vartheta(\overline{G_t})$ and the complex bilinear dimension are of order $t$.
 
 \subsection{Where positivity enters}
 The proof of Theorem~\ref{thm:L} uses the positivity of the form in one line: an isometry $U_p$ satisfies
@@ -132,18 +134,19 @@ different method (moments of the representation up to order three), which gives:
 \item $d\ge 11,14,16,17,19,21,23$ for $t=10,\dots,16$, by certificates checked in exact arithmetic
 (Theorem~\ref{thm:cert}).
 \end{itemize}
-These bounds hold for projectors of every rank, and Proposition~\ref{prop:proj} shows that for that reason the
-method cannot give more than $25/2$ at $t=10$. Table~\ref{tab:bounds} compares the bounds; the closed bound of
+The unrounded bounds hold for the cost $D/r$ of projectors of every positive rank $r$.
+The integer bounds apply to vector dimensions. Proposition~\ref{prop:proj} gives a projective
+representation of cost $25/2$ at $t=10$. Table~\ref{tab:bounds} compares the bounds. The closed bound of
 Theorem~\ref{thm:A} is the better one up to $t=74$, Corollary~\ref{cor:triples} from $t=75$ on.
 
 \begin{table}[ht]\centering
 \begin{tabular}{rrrrrrl}
 \toprule
-$t$ & Lov\'asz & Thm.~\ref{thm:A} & Thm.~\ref{thm:cert} & Cor.~\ref{cor:triples} & $t+1$ & best representation known\\
+$t$ & $\vartheta(\overline{G_t})$ & Thm.~\ref{thm:A} & Thm.~\ref{thm:cert} & Cor.~\ref{cor:triples} & $t+1$ & constructions\\
 \midrule
 9 & 7.43 & 7.99 & -- & 1.8 & 10 & 8 (exact value)\\
 10 & 8.00 & 9.56 & 11 & 1.8 & 11 & 15\\
-11 & 8.64 & 11.16 & 14 & 1.8 & 12 & 18 (numerical)\\
+11 & 8.64 & 11.16 & 14 & 1.8 & 12 & 18 (numerical candidate)\\
 12 & 9.31 & 12.79 & 16 & 3.2 & 13 & \\
 13 & 10.00 & 14.44 & 17 & 3.2 & 14 & \\
 16 & 12.14 & 19.47 & 23 & 5.0 & 17 & \\
@@ -153,9 +156,9 @@ $t$ & Lov\'asz & Thm.~\ref{thm:A} & Thm.~\ref{thm:cert} & Cor.~\ref{cor:triples}
 1000 & 749.88 & 1723.51 & -- & 22177.8 & 1001 & at most $\binom{1000}{2}$\\
 \bottomrule
 \end{tabular}
-\caption{Columns 2 to 5: lower bounds for the dimension of a representation of $\Gt$ by real or Hermitian unit
-vectors. Column 6: the dimension of the complex bilinear representation. Column 7: the smallest dimension of a
-real representation that we know.}
+\caption{Columns 2 to 5 give lower bounds for the real or Hermitian vector dimension of $\Gt$.
+Column 6 gives the dimension of the complex bilinear construction. Column 7 gives real constructions.
+The entry at $t=11$ comes from a numerical search and its exact feasibility is open here.}
 \label{tab:bounds}
 \end{table}
 
@@ -377,8 +380,8 @@ $e_a,e_b$ in a further $\R^9$. Two triples through the point $10$ are adjacent e
 disjoint, and planes in different summands are orthogonal.
 \end{proof}
 
-By Corollary~\ref{cor:proj} the projective cost is nevertheless of order $t^2$; the moment method of this
-section simply does not see it.
+Corollary~\ref{cor:proj} gives quadratic growth for the projective cost. The explicit asymptotic lower
+bound derived from the moment inequalities in this section grows linearly.
 
 \section{Formal verification}\label{sec:lean}
 \input{PAPER_TR26_151_PROBLEM1_lean.tex}
@@ -389,8 +392,9 @@ section simply does not see it.
 \paragraph{Statement on the production of this manuscript.}
 The mathematics, the computations and the text were produced with an AI system (Claude) under the direction
 of the author, in a run that kept a written control file with a gate before each attempt. Intermediate
-versions of every result were read by isolated AI referees with their own code. No human mathematician had
-checked the manuscript when it was written.
+versions of every result were read by isolated AI referees with their own code. The 28 November revision
+used additional AI assistance to check the graph convention, sources and presentation of the numerical
+evidence. No human mathematician had checked the manuscript at the time of this revision.
 
 \begin{thebibliography}{99}
 \bibitem{HI} P.~Hrube\v{s} and S.~Iyer, \emph{Sparse polynomials and orthogonal representations of
