@@ -2,10 +2,11 @@
 
 # A quadratic lower bound for real orthogonal representations of the graph of triples
 
-Author: Babar Ahmed Khan. Draft of 26 November 2026. **Not peer reviewed.**
+Author: Babar Ahmed Khan. Draft of 26 November 2026, revised 28 November 2026. **Not peer reviewed.**
 
 This folder holds the paper (LaTeX source and PDF), a Lean 4 formalisation of its main result, and
 seven exact certificates for small cases, with a standalone script that re-checks them.
+The [one-page proof](paper/TR26-151_Problem_1_Proof_Note.pdf) gives the real-vector argument.
 
 ## The result in plain words
 
@@ -112,7 +113,7 @@ bash check_axioms.sh
   of TR26-151 by isolated AI readers; no human mathematician has checked the work.
 
 **AI-assistance disclosure.** The mathematics, computations and text were produced with an AI system
-(Claude) under the direction of the author.
+(Claude) under the direction of the author. The 28 November revision used additional AI assistance.
 
 ## What is not formalised
 
@@ -129,17 +130,14 @@ From the section "Formal verification" of the paper (`paper/PAPER_TR26_151_PROBL
 - No proof checker other than the Lean kernel was used.
 - The minimum dimension d(t) is not defined in Lean (see above).
 
-Note: the paper's Lean section refers to the folder `lean_theorem_l` and to record files there
-(build record, axiom outputs, referee folders). In this package the Lean files are in `lean/` and the
-build record with the recorded compiler outputs is in `lean/records/`. The referee folders are not part
-of this package. `MANIFEST_before_records.md` is the first manifest, kept for the record; it can be left
-out of a public copy.
+The Lean files are in `lean/`. The build record and compiler outputs are in `lean/records/`.
+`MANIFEST_before_records.md` preserves the original release checksums.
 
 ## Contents
 
 | path | what |
 |---|---|
-| `paper/` | `PAPER_TR26_151_PROBLEM1.tex` with its four input files (`_lean`, `_audit`, `_lit`, `_bib`) and the compiled PDF, copied unchanged |
+| `paper/` | Full manuscript, its four LaTeX input files, and a one-page proof note |
 | `lean/` | `lean-toolchain`, `lakefile.toml` (two libraries, `TheoremL` and `TheoremL_LayerRanks`; Mathlib `v4.30.0-rc2`), `lake-manifest.json` (commit pins of Mathlib and its dependencies, the ones the files were compiled against), the two Lean files, `NegativeControl.lean` (not built by default), `check_axioms.sh`, `SHA256SUMS.txt`, `records/` (local build record, recorded compiler outputs, record of the first CI run) |
 | `certificates/` | `three_point_cert_t10_proj.json` ... `three_point_cert_t16_proj.json`, `verify_certificates.py`, `verify_output.txt` |
 | `.github/workflows/lean_verify.yml` | CI workflow (first run 27 November 2026: success) |
