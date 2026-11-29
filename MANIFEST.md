@@ -58,8 +58,8 @@ The original release checksums are in `MANIFEST_before_records.md`.
 | `paper/PAPER_TR26_151_PROBLEM1_bib.tex` | 1592 | `2e3e558f422d15e6e79b6183ad03bce26a612c533ce581d81f708843f97251c0` |
 | `paper/PAPER_TR26_151_PROBLEM1_lean.tex` | 6339 | `b7ce7e281a4d0005908c68f219d24e412bd0c1ad7ee263793011faa703ec478b` |
 | `paper/PAPER_TR26_151_PROBLEM1_lit.tex` | 5285 | `8765f6440ce32b4c6cdb287157e34069a6ea826bc96ee9e1692c0510493cfa60` |
-| `paper/TR26-151_Problem1_StarKernel.pdf` | 231133 | `592cd976bc0f9dec2ee5df77423c7323c82c33c8ae7d6e14bb638e0c93527fde` |
-| `paper/TR26-151_Problem1_StarKernel.tex` | 9578 | `f351fea774a293e6b302ec5d5ded727c10adf783812b073c2deae6b720fd797a` |
+| `paper/TR26-151_Problem1_StarKernel.pdf` | 231144 | `b49ac1dcf4abca76cbc4567c576dceacb54ef5fb1d1ad2fb8f7abab1ad929c91` |
+| `paper/TR26-151_Problem1_StarKernel.tex` | 9590 | `2ca8eab52944ffea389e7312417f3faf362258d88dc36db8830adeec3ae83bba` |
 | `paper/TR26-151_Problem3_Sphere.pdf` | 267618 | `1340673b524f4e85bd00be51dd25a7cef97e83ef381da627d30afcf20ac775cb` |
 | `paper/TR26-151_Problem3_Sphere.tex` | 9750 | `96515407365023559b8bdd11aebc35a097d171625430d785439782b4c8866c96` |
 | `paper/TR26-151_Problem_1_Proof_Note.pdf` | 34927 | `02330b71e278f9febc6c0913014dbe325d29c9db55cc6c1fc5965058d17c09ac` |
